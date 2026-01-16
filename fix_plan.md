@@ -4,8 +4,8 @@ This file tracks the test implementation progress. Ralph updates this file after
 
 ## Current Status
 - Test Coverage: ~15% (config module)
-- Tests Written: 42
-- Tests Passing: 42
+- Tests Written: 45
+- Tests Passing: 45
 
 ## Priority Order
 
@@ -13,9 +13,7 @@ Tests are ordered by complexity (simplest first) to establish patterns before ta
 
 ### Phase 1: Foundation (HIGH PRIORITY)
 
-- [x] **test_config.py** - Settings class, env vars, database_url property
-  - COMPLETED: 42 tests covering all settings, env loading, database_url, helpers
-  - See: specs/test-config.md
+- [x] **test_config.py** - Settings class, env vars, database_url property (COMPLETED)
 
 ### Phase 2: Core Logic (MEDIUM PRIORITY)
 
@@ -43,18 +41,13 @@ Tests are ordered by complexity (simplest first) to establish patterns before ta
 
 ## Completed
 
-- [x] **test_config.py** (2026-01-16)
-  - 42 tests for Settings class
-  - Covers: defaults, env var loading, integer parsing, database_url property
-  - Covers: get_default_token_path, get_settings functions
-  - Covers: model_config validation
-  - Pattern: use patch.dict(os.environ, {...}, clear=True) for env isolation
+- [x] **test_config.py** - 45 tests covering Settings defaults, env var loading, database_url property, get_default_token_path, get_settings, and model config validation. Uses `patch.dict(os.environ)` for isolation and `_env_file=None` to prevent .env file interference.
 
 ## Learnings
 
-- pydantic-settings reads from .env file automatically; use `clear=True` in patch.dict to fully isolate tests
-- Settings creates new instances each call (not singleton) - important for understanding caching behavior
-- model_config dict can be directly accessed on the class for testing configuration
+- Pydantic-settings will try to load from .env file by default. Use `Settings(_env_file=None)` in tests to prevent .env file interference and ensure reproducible tests.
+- The `patch.dict(os.environ, {...})` context manager is the cleanest way to test environment variable loading.
+- Settings model_config is accessible as a dict via `Settings.model_config.get("key")`.
 
 ## Blocked
 
