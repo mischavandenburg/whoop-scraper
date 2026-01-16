@@ -114,3 +114,5 @@ git push origin ralph
 - pytest-mock provides the `mocker` fixture for easy mocking
 - Use `tmp_path` fixture for temporary file tests
 - httpx.MockTransport can be used for more complex API mocking
+- For pydantic-settings tests, use `patch.dict(os.environ, {...}, clear=True)` to isolate from system env vars and .env file
+- Can access `Settings.model_config["env_prefix"]` directly to test configuration
