@@ -16,6 +16,7 @@ ONE TASK PER LOOP. Only one. Do not implement multiple test files.
 ## 2. Pre-Implementation Checks
 
 Before writing ANY test code:
+
 - Search existing tests/ directory using subagents
 - DO NOT ASSUME tests don't exist - verify by searching
 - Read the corresponding spec file in specs/ for requirements
@@ -27,6 +28,7 @@ Write comprehensive tests following the specification.
 Place test file in tests/ directory (e.g., tests/test_config.py).
 
 Requirements:
+
 - Include module docstring explaining what tests cover and WHY
 - Include docstrings on test classes/methods explaining purpose
 - Use pytest fixtures for shared setup
@@ -42,6 +44,7 @@ uv run pytest tests/YOUR_TEST_FILE.py -v
 ```
 
 If tests fail:
+
 - Read the error output carefully
 - Fix the test code (not the source code)
 - Run again until all pass
@@ -58,6 +61,7 @@ When ALL tests in your file pass:
 5b. Update @AGENT.md if you learned something useful about testing this codebase.
 
 5c. Commit your changes:
+
 ```bash
 git add -A
 git commit -m "test: add tests for MODULE_NAME
@@ -69,16 +73,16 @@ git push origin ralph
 
 ## Rules
 
-99. Use subagents for file search operations to preserve context window.
+1. Use subagents for file search operations to preserve context window.
 
-999. If you discover bugs in source code, document in @fix_plan.md under Learnings but DO NOT fix them. Tests should test existing behavior.
+2. If you discover bugs in source code, document in @fix_plan.md under Learnings but DO NOT fix them. Tests should test existing behavior.
 
-9999. When you learn something about testing patterns, update @AGENT.md under Learnings section.
+3. When you learn something about testing patterns, update @AGENT.md under Learnings section.
 
-99999. ALWAYS update @fix_plan.md after completing work, even partial progress.
+4. ALWAYS update @fix_plan.md after completing work, even partial progress.
 
-999999. DO NOT WRITE PLACEHOLDER TESTS. Every test must actually test something meaningful. No `pass` or `assert True`. Full coverage or nothing.
+5. DO NOT WRITE PLACEHOLDER TESTS. Every test must actually test something meaningful. No `pass` or `assert True`. Full coverage or nothing.
 
-9999999. DO NOT MODIFY SOURCE CODE. Only write tests. If tests reveal bugs, document them.
+6. DO NOT MODIFY SOURCE CODE. Only write tests. If tests reveal bugs, document them.
 
-99999999. ONE MODULE PER LOOP. After completing one test file, stop. Next loop will pick up next item.
+7. ONE MODULE PER LOOP. After completing one test file, stop. Exit the Claude process. Next loop will pick up next item.
